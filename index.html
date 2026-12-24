@@ -1,69 +1,444 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="MINI 4WD LAB：四驱车底盘、改装知识与资料收藏实验室">
-<title>MINI 4WD LAB｜四驱车改装资料库</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="MINI 4WD LAB · 田宫四驱车底盘改装方案搜索">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<title>MINI 4WD LAB · 四驱车底盘方案库</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--blue:#68a7ff;--cyan:#63e0d0;--gold:#ffc96b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 55%,#0b1220);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-header{padding:22px 18px 16px;max-width:900px;margin:auto}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#68a7ff,#63e0d0);display:grid;place-items:center;color:#071322;font-size:22px;font-weight:900}
-h1{font-size:21px;margin:0;letter-spacing:.4px} .sub{color:var(--muted);font-size:12px;margin-top:4px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
-main{max-width:900px;margin:auto;padding:0 16px 40px}
-.hero{margin:8px 0 16px;padding:20px;border:1px solid #2b4566;border-radius:20px;background:radial-gradient(circle at 90% 10%,#23456b 0,transparent 38%),linear-gradient(135deg,#172c49,#121d30)}
-.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.5px;font-weight:700}.hero h2{font-size:24px;line-height:1.25;margin:10px 0}.hero p{color:#b7c7dd;line-height:1.6;font-size:13px;margin:0}
-.searchrow{display:flex;gap:8px;margin:16px 0}.searchrow input{min-width:0;flex:1;background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);font-size:15px;outline:none}.searchrow button,.primary{border:0;border-radius:13px;background:var(--blue);color:#071322;font-weight:800;padding:0 17px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}.quick button{background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 6px;font-size:12px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h3{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
-.filters{display:flex;gap:8px;overflow:auto;padding-bottom:7px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:8px 13px;font-size:12px}.chip.active{background:#1d3c60;border-color:#4e91dd;color:#d9ecff}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:130px}.tag{font-size:10px;color:var(--cyan);background:#173a42;padding:5px 8px;border-radius:20px;display:inline-block}.card h4{margin:10px 0 6px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.smallbtn{border:1px solid var(--line);background:#0d1828;color:#dbe8fa;border-radius:9px;padding:7px 10px;font-size:11px}.fav{font-size:18px;color:var(--gold);background:none;border:0;padding:2px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}.panel p{color:var(--muted);font-size:12px;line-height:1.6}.empty{color:var(--muted);text-align:center;padding:26px 8px;font-size:13px}
-footer{max-width:900px;margin:auto;padding:0 18px 30px;color:#71839e;font-size:11px;line-height:1.6}
-dialog{max-width:520px;width:calc(100% - 28px);background:#142137;color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#020611bb}dialog h3{margin-top:0}dialog p{color:#bdcbe0;line-height:1.7;font-size:13px}dialog button{padding:10px 16px;border-radius:10px;border:0;background:var(--blue);font-weight:700}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h2{font-size:30px}}
+  :root{
+    --bg:#0f1115; --panel:#1a1d24; --panel2:#22262f; --line:#2e333d;
+    --text:#e6e8ec; --muted:#9aa0ab; --accent:#f5a623; --accent2:#38bdf8;
+    --star:#ffcf3f; --danger:#e5604c; --ok:#46c27a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",Roboto,sans-serif;line-height:1.55;padding-bottom:76px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* 顶部 */
+  header{padding:24px 0 10px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:12px;margin-top:4px}
+
+  /* 搜索框 */
+  .search-box{display:flex;gap:8px;margin:16px 0 12px}
+  .search-box input[type=text]{
+    flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    color:var(--text);padding:13px 14px;font-size:15px;outline:none}
+  .search-box input[type=text]:focus{border-color:var(--accent)}
+  .btn{background:var(--accent);color:#1a1205;border:none;border-radius:12px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer}
+  .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+
+  /* 筛选 */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+  select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 10px;font-size:13px}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+  .chip.on{border-color:var(--accent);color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+
+  /* 结果卡片 */
+  .meta-line{color:var(--muted);font-size:12px;margin:6px 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .card h3{font-size:15px;line-height:1.4}
+  .card h3 a{color:var(--text);text-decoration:none}
+  .card h3 a:hover{color:var(--accent2)}
+  .card .src{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+  .tag{background:var(--panel2);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--muted)}
+  .tag.chassis{color:var(--accent2)}
+  .card p{margin-top:8px;font-size:13px;color:#c7ccd4}
+  .kv{margin-top:10px;font-size:12.5px;color:#b9bfc9;display:grid;gap:5px}
+  .kv b{color:#e6e8ec;font-weight:600}
+  .kv .na{color:var(--muted)}
+  .card .actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .star{background:none;border:none;cursor:pointer;font-size:19px;color:#555c68}
+  .star.on{color:var(--star)}
+  .link{font-size:12px;color:var(--accent2);text-decoration:none}
+
+  .note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:13px;margin:16px 0}
+  .note.err{border-color:var(--danger);color:#eaa79c}
+  .empty{color:var(--muted);text-align:center;padding:40px 0;font-size:14px}
+  .loading{color:var(--muted);font-size:13px;padding:10px 0}
+
+  /* 底盘库 */
+  .chassis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .chassis-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+  .chassis-item h4{font-size:14px}
+  .chassis-item p{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* 我的 */
+  .me-block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .me-block h4{font-size:14px;margin-bottom:10px}
+  .me-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#c7ccd4;padding:8px 0;border-top:1px solid var(--line)}
+  .me-row:first-of-type{border-top:none}
+  .text-btn{background:none;border:none;color:var(--accent2);font-size:13px;cursor:pointer}
+  .hist-chip{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* 底部导航 */
+  nav{position:fixed;left:0;right:0;bottom:0;background:#14171c;border-top:1px solid var(--line);display:flex;max-width:860px;margin:0 auto}
+  nav a{flex:1;text-align:center;padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:11px}
+  nav a .ico{font-size:19px;display:block}
+  nav a.on{color:var(--accent)}
+
+  footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
+  footer a{color:var(--accent2);text-decoration:none}
 </style>
 </head>
 <body>
-<header><div class="topline"><div class="brand"><div class="logo">4W</div><div><h1>MINI 4WD LAB</h1><div class="sub">GLOBAL MINI 4WD RESEARCH · 改装资料实验室</div></div></div><select class="lang" id="lang" aria-label="语言"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></div></header>
-<main>
-<section class="hero"><div class="eyebrow">BUILD · TUNE · DISCOVER</div><h2 id="heroTitle">把全球改装知识，装进你的口袋。</h2><p id="heroDesc">从底盘结构到改装方案，快速查找、整理并收藏你的四驱车研究资料。</p></section>
-<div class="searchrow"><input id="q" placeholder="搜索底盘型号、改装结构或配件名称…" autocomplete="off"><button id="search">搜索</button></div>
-<div class="quick"><button data-q="MS 底盘">MS 底盘快速入口</button><button data-q="VZ 底盘">VZ 底盘快速入口</button><button data-q="19mm 导轮">19mm 导轮</button></div>
-<div class="sectionhead"><h3 id="catTitle">改装方向</h3><span class="hint" id="count">资料示例 · 可继续扩充</span></div>
-<div class="filters" id="filters">
-<button class="chip active" data-cat="全部">全部</button><button class="chip" data-cat="底盘">底盘</button><button class="chip" data-cat="导轮与滚轮">导轮与滚轮</button><button class="chip" data-cat="马达与传动">马达与传动</button><button class="chip" data-cat="车壳与配重">车壳与配重</button><button class="chip" data-cat="赛道调校">赛道调校</button>
+<div class="wrap">
+  <header>
+    <div class="logo">MINI 4WD <span>LAB</span></div>
+    <div class="sub">全球田宫四驱车改装方案库 · iPhone 网页版</div>
+  </header>
+  <div id="view"></div>
 </div>
-<div class="sectionhead"><h3 id="resultsTitle">资料库</h3><span class="hint">点击卡片查看摘要</span></div>
-<div class="grid" id="results"></div>
-<div class="sectionhead"><h3 id="favTitle">我的收藏</h3><span class="hint">保存在当前手机浏览器</span></div>
-<div class="panel"><div id="favorites" class="empty">还没有收藏内容。点击资料卡片上的 ☆ 即可收藏。</div></div>
-<div class="panel"><b>关于资料来源</b><p>当前版本是可直接运行的基础版，内置演示资料与本地收藏功能。在线检索全球网页、自动翻译和图片识别需要后续接入搜索服务/API；本页面不会伪装成已经完成联网搜索。</p></div>
-</main>
-<footer>MINI 4WD LAB · 手机优先基础版<br>建议将本页面添加到手机主屏幕，方便随时查阅。资料条目为入门示例，实际改装请以零件规格、规则及实车测试为准。</footer>
-<dialog id="detail"><h3 id="dtitle"></h3><div class="tag" id="dtag"></div><p id="dbody"></p><button onclick="document.getElementById('detail').close()">关闭</button></dialog>
+
+<nav id="nav">
+  <a href="#/home" data-v="home"><span class="ico">🏠</span>首页</a>
+  <a href="#/search" data-v="search"><span class="ico">🔍</span>搜索</a>
+  <a href="#/chassis" data-v="chassis"><span class="ico">🧩</span>底盘库</a>
+  <a href="#/fav" data-v="fav"><span class="ico">⭐</span>收藏</a>
+  <a href="#/me" data-v="me"><span class="ico">👤</span>我的</a>
+</nav>
+
 <script>
-const data=[
-{id:1,cat:"底盘",name:"MS 底盘",desc:"双轴电机布局，结构模块化，适合研究中置马达与底盘刚性。",body:"MS 底盘采用中置马达与前后模块化结构。研究方向可包括底盘刚性、前后模块连接、滚轮安装位置与车身重心。不同版本零件兼容性请逐项核对。"},
-{id:2,cat:"底盘",name:"VZ 底盘",desc:"轻量化前后布局，适合研究弯道响应与前端设置。",body:"VZ 属于前置马达布局底盘。可从前端刚性、后部制动器空间、车身高度与滚轮位置入手，逐步记录每次调整后的赛道表现。"},
-{id:3,cat:"底盘",name:"MA 底盘",desc:"一体式底盘结构，适合入门装配与基础调校。",body:"MA 底盘为中置马达的一体式结构。建议先确认齿轮啮合、轮距、轴距和轮胎直径，再进行滚轮与制动系统调校。"},
-{id:4,cat:"导轮与滚轮",name:"19mm 导轮",desc:"常见滚轮规格之一，需结合赛道与安装位置选择。",body:"19mm 滚轮常用于多种竞速设置。选择时应关注材质、轴承结构、安装高度、垫片与螺丝长度，并检查左右对称和转动顺畅度。"},
-{id:5,cat:"导轮与滚轮",name:"前后滚轮布局",desc:"通过滚轮高度、宽度和角度影响过弯姿态。",body:"滚轮布局需要结合赛道护墙、车辆宽度与重心测试。一次只改变一个变量，并记录跳跃、入弯和出弯表现，避免凭感觉同时调整多处。"},
-{id:6,cat:"马达与传动",name:"齿轮比与传动",desc:"齿轮比影响加速、速度与负载，需要匹配赛道。",body:"齿轮比选择应结合马达特性、轮胎直径、车辆重量和赛道长度。装配后检查齿轮啮合、润滑、空转阻力与温升。"},
-{id:7,cat:"马达与传动",name:"马达基础检查",desc:"检查电刷、转动顺畅度、温升与电池状态。",body:"每次测试前检查马达固定、端子接触、电池状态和传动阻力。遵守赛事规则及电池安全要求，避免超出零件额定使用范围。"},
-{id:8,cat:"车壳与配重",name:"重心与配重",desc:"记录配重位置与车辆稳定性，避免盲目增加重量。",body:"配重调整应以实测为依据。记录总重、前后重量分布、左右平衡和跳跃姿态，每次少量调整并进行重复测试。"},
-{id:9,cat:"赛道调校",name:"制动器基础",desc:"制动高度、材料与接触时机需要结合赛道测试。",body:"制动器的效果受高度、材料、接触角度和赛道表面影响。先从规则允许的基础设置开始，逐项测试并记录结果。"}
+/* ================= 内置数据（本地示例，非联网结果） ================= */
+const CHASSIS = [
+  {code:'MS', name:'MS 底盘', note:'中部窄体、空间大，常见悬挂与低重心改造'},
+  {code:'MA', name:'MA 底盘', note:'中置电池，重心均衡，速度型方案常见'},
+  {code:'AR', name:'AR 底盘', note:'刚性较好，前后 AT 防挂改造案例多'},
+  {code:'FM-A', name:'FM-A 底盘', note:'后置马达，导轮与传动布局有特定空间'},
+  {code:'VZ', name:'VZ 底盘', note:'新一代底盘，碳板与配件安装位较新'},
+  {code:'VS', name:'VS 底盘', note:'轻量化基础底盘，刹车与轮组调整空间大'},
+  {code:'S2', name:'S2 底盘', note:'Super 2 演进型，齿轮与传动改造常见'},
+  {code:'Super 2', name:'Super 2', note:'经典底盘，改装案例存量大'},
+  {code:'Super X', name:'Super X', note:'加固与减重改造案例较多'},
+  {code:'Super XX', name:'Super XX', note:'老款经典底盘'},
+  {code:'TZ', name:'TZ', note:'早期底盘型号'},
+  {code:'TZ-X', name:'TZ-X', note:'TZ 演进型号'},
+  {code:'FM', name:'FM', note:'后置马达早期型号'},
+  {code:'Super FM', name:'Super FM', note:'FM 演进型号'},
+  {code:'Type 1', name:'Type 1', note:'早期 Type 系列'},
+  {code:'Type 2', name:'Type 2', note:'早期 Type 系列'},
+  {code:'Type 3', name:'Type 3', note:'早期 Type 系列'},
+  {code:'Type 4', name:'Type 4', note:'早期 Type 系列'},
+  {code:'Type 5', name:'Type 5', note:'早期 Type 系列'},
+  {code:'Zero', name:'Zero', note:'零系底盘'},
+  {code:'Super 1', name:'Super 1', note:'Super 1 底盘'},
+  {code:'Super TZ', name:'Super TZ', note:'Super TZ 底盘'},
+  {code:'OTHER', name:'其他', note:'未收录型号可直接搜索'},
 ];
-let category="全部";let favorites=JSON.parse(localStorage.getItem("m4wd_favs")||"[]");
-const $=s=>document.querySelector(s);
-function render(){let q=$("#q").value.trim().toLowerCase();let list=data.filter(x=>(category==="全部"||x.cat===category)&&(!q||(x.name+x.cat+x.desc+x.body).toLowerCase().includes(q)));$("#count").textContent=`${list.length} 条资料`;$("#results").innerHTML=list.length?list.map(x=>`<article class="card"><span class="tag">${x.cat}</span><h4>${x.name}</h4><p>${x.desc}</p><div class="cardfoot"><button class="smallbtn" onclick="openDetail(${x.id})">查看摘要</button><button class="fav" aria-label="收藏" onclick="toggleFav(${x.id})">${favorites.includes(x.id)?"★":"☆"}</button></div></article>`).join(""):`<div class="empty">没有找到匹配资料，试试其他关键词。</div>`;let fs=data.filter(x=>favorites.includes(x.id));$("#favorites").className=fs.length?"grid": "empty";$("#favorites").innerHTML=fs.length?fs.map(x=>`<article class="card"><span class="tag">${x.cat}</span><h4>${x.name}</h4><p>${x.desc}</p><div class="cardfoot"><button class="smallbtn" onclick="openDetail(${x.id})">查看摘要</button><button class="fav" onclick="toggleFav(${x.id})">★</button></div></article>`).join(""):"还没有收藏内容。点击资料卡片上的 ☆ 即可收藏。"}
-function openDetail(id){let x=data.find(a=>a.id===id);$("#dtitle").textContent=x.name;$("#dtag").textContent=x.cat;$("#dbody").textContent=x.body;$("#detail").showModal()}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("m4wd_favs",JSON.stringify(favorites));render()}
-$("#search").onclick=render;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")render()});document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));render()});document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.q;render()});
-const translations={zh:["把全球改装知识，装进你的口袋。","从底盘结构到改装方案，快速查找、整理并收藏你的四驱车研究资料。","改装方向","资料库","我的收藏"],en:["Global tuning knowledge in your pocket.","Find, organize and save Mini 4WD chassis and tuning research.","Tuning categories","Knowledge base","My collection"],ja:["世界の改造知識をポケットに。","シャーシ構造から改造プランまで、資料を検索・整理・保存できます。","チューニング分類","資料ライブラリ","お気に入り"]};$("#lang").onchange=()=>{let t=translations[$("#lang").value];$("#heroTitle").textContent=t[0];$("#heroDesc").textContent=t[1];$("#catTitle").textContent=t[2];$("#resultsTitle").textContent=t[3];$("#favTitle").textContent=t[4]};
-render();
+
+const MODS = ['全部','底盘结构','防挂','碳板','导轮','刹车','传动','悬挂','低重心','竞技'];
+
+const LOCAL_RECORDS = [
+  { id:1, title:'MS 底盘 双轴承改造与 830 轴承安装要点', chassis:'MS', mod:'传动',
+    purpose:'降低传动阻力，提升传动效率', parts:'待核实（示例条目）', location:'待核实',
+    summary:'830 轴承型号选择、轴承座处理与安装位置的入门参考；具体零件与尺寸以原文为准。',
+    tags:['MS','轴承','830'], region:'中文', lang:'zh', age:'示例', url:'#local-1' },
+  { id:2, title:'MA 底盘 低重心改装思路', chassis:'MA', mod:'低重心',
+    purpose:'降低整车重心，提升弯道与跳跃稳定性', parts:'待核实（示例条目）', location:'待核实',
+    summary:'电池位置、配重与底板轻量化的基本思路，配件清单需结合具体案例核实。',
+    tags:['MA','低重心'], region:'中文', lang:'zh', age:'示例', url:'#local-2' },
+  { id:3, title:'AR 底盘 前后 AT 防挂结构案例', chassis:'AR', mod:'防挂',
+    purpose:'减少高速过弯和跳跃时的飞脱风险', parts:'待核实（示例条目）', location:'待核实',
+    summary:'AT 防挂常见结构、碳板与弹簧搭配方向；安装步骤请查看原文链接。',
+    tags:['AR','AT防挂'], region:'中文', lang:'zh', age:'示例', url:'#local-3' },
+  { id:4, title:'FM-A 底盘 导轮布局与角度调整', chassis:'FM-A', mod:'导轮',
+    purpose:'优化导向与过弯姿态', parts:'待核实（示例条目）', location:'待核实',
+    summary:'13/17/19mm 导轮选择、角度垫片与前后导轮布局的参考。',
+    tags:['FM-A','导轮'], region:'中文', lang:'zh', age:'示例', url:'#local-4' },
+  { id:5, title:'VZ 底盘 碳板安装与切割注意事项', chassis:'VZ', mod:'碳板',
+    purpose:'强化结构、预留防挂与连接件安装位', parts:'待核实（示例条目）', location:'待核实',
+    summary:'碳板开孔、切割与连接方式的入门要点，加工尺寸以可靠来源为准。',
+    tags:['VZ','碳板'], region:'中文', lang:'zh', age:'示例', url:'#local-5' },
+  { id:6, title:'VS 底盘 海绵刹车配置参考', chassis:'VS', mod:'刹车',
+    purpose:'控制入弯速度与跳跃落地姿态', parts:'待核实（示例条目）', location:'待核实',
+    summary:'海绵刹车位置、角度与高度调整的常见做法；不同赛道配置有差异。',
+    tags:['VS','刹车'], region:'中文', lang:'zh', age:'示例', url:'#local-6' },
+  { id:7, title:'S2 底盘 齿轮比与齿比调整', chassis:'S2', mod:'传动',
+    purpose:'匹配马达与电池，平衡转速与扭矩', parts:'待核实（示例条目）', location:'待核实',
+    summary:'齿轮比选择、马达固定与轮轴改装的基本思路。',
+    tags:['S2','齿轮'], region:'中文', lang:'zh', age:'示例', url:'#local-7' },
+  { id:8, title:'Super X 底盘 加固与减重改造', chassis:'Super X', mod:'底盘结构',
+    purpose:'提升刚性并控制重量', parts:'待核实（示例条目）', location:'待核实',
+    summary:'底盘打孔、减重与强化的常见方向；切割位置需核对规则。',
+    tags:['Super X','减重'], region:'中文', lang:'zh', age:'示例', url:'#local-8' },
+  { id:9, title:'MS 悬挂与弹簧避震方案示例', chassis:'MS', mod:'悬挂',
+    purpose:'吸收颠簸，提升复杂路面稳定性', parts:'待核实（示例条目）', location:'待核实',
+    summary:'一体式/可动悬挂与弹簧结构的案例索引，具体结构看原文。',
+    tags:['MS','悬挂'], region:'中文', lang:'zh', age:'示例', url:'#local-9' },
+  { id:10, title:'ミニ四駆 シャーシ 組み立て・セッティング 事例まとめ', chassis:'OTHER', mod:'竞技',
+    purpose:'日文社区改装与设定案例参考', parts:'資料未提供', location:'資料未提供',
+    summary:'Japanese community setup and chassis tuning cases (sample entry).',
+    tags:['ミニ四駆','セッティング'], region:'日本', lang:'ja', age:'示例', url:'#local-10' },
+  { id:11, title:'Mini 4WD chassis build guide: motor, gear and tire setup', chassis:'OTHER', mod:'竞技',
+    purpose:'English-language tuning reference', parts:'Not provided', location:'Not provided',
+    summary:'English notes covering gear ratio, motor choice, tire setup and track tuning (sample entry).',
+    tags:['motor','gear','tire'], region:'English', lang:'en', age:'示例', url:'#local-11' },
+  { id:12, title:'830 轴承安装与轴承座处理', chassis:'OTHER', mod:'传动',
+    purpose:'减少摩擦与异响', parts:'待核实（示例条目）', location:'待核实',
+    summary:'轴承型号、压装方式与座孔处理的通用参考，跨底盘适用。',
+    tags:['轴承','830'], region:'中文', lang:'zh', age:'示例', url:'#local-12' },
+];
+
+/* ================= 状态 ================= */
+const state = {
+  view: 'home',
+  query: '',
+  results: [],
+  searching: false,
+  globalActive: false,
+  filters: { chassis:'全部', mod:'全部', lang:'all' },
+  favs: loadFavs(),
+  history: loadHistory(),
+};
+
+const LS_FAV='m4wd_lab_favs', LS_HIST='m4wd_lab_history';
+const $ = (id)=>document.getElementById(id);
+
+function loadFavs(){ try{return new Set(JSON.parse(localStorage.getItem(LS_FAV)||'[]'));}catch(e){return new Set();} }
+function saveFavs(){ localStorage.setItem(LS_FAV, JSON.stringify([...state.favs])); }
+function loadHistory(){ try{return JSON.parse(localStorage.getItem(LS_HIST)||'[]');}catch(e){return [];} }
+function saveHistory(){ localStorage.setItem(LS_HIST, JSON.stringify(state.history.slice(0,20))); }
+
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ================= 通用渲染 ================= */
+function cardHTML(r){
+  const fav = state.favs.has(r.url);
+  return `<div class="card">
+    <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+    <div class="src">
+      ${r.chassis?`<span class="tag chassis">${esc(r.chassis)}</span>`:''}
+      ${r.mod?`<span class="tag">${esc(r.mod)}</span>`:''}
+      ${r.source?`<span class="tag">${esc(r.source)}</span>`:''}
+      ${r.region?`<span class="tag">${esc(r.region)}</span>`:''}
+      ${r.age?`<span>${esc(r.age)}</span>`:''}
+      ${(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+    </div>
+    <p>${esc(r.summary||r.description||'')}</p>
+    <div class="kv">
+      <div><b>改装目的：</b>${r.purpose?esc(r.purpose):'<span class="na">资料未提供</span>'}</div>
+      <div><b>所需配件：</b>${r.parts?esc(r.parts):'<span class="na">资料未提供</span>'}</div>
+      <div><b>安装位置：</b>${r.location?esc(r.location):'<span class="na">资料未提供</span>'}</div>
+    </div>
+    <div class="actions">
+      <button class="star ${fav?'on':''}" data-url="${esc(r.url)}" title="收藏">${fav?'★':'☆'}</button>
+      <a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">打开原文 ↗</a>
+    </div>
+  </div>`;
+}
+
+function matchFilters(r){
+  const f=state.filters;
+  const hay=(r.title+' '+(r.summary||'')+' '+(r.tags||[]).join(' ')+' '+(r.chassis||'')).toLowerCase();
+  if(f.chassis!=='全部' && !hay.includes(f.chassis.toLowerCase())) return false;
+  if(f.mod!=='全部' && !hay.includes(f.mod.toLowerCase())) return false;
+  return true;
+}
+
+/* ================= 视图：首页 ================= */
+function renderHome(){
+  const featured = LOCAL_RECORDS.slice(0,6);
+  document.getElementById('view').innerHTML = `
+    <div class="search-box">
+      <input type="text" id="homeQ" placeholder="输入底盘型号、配件或改装需求" autocomplete="off">
+      <button class="btn" id="homeSearch">搜索</button>
+    </div>
+    <div class="chips" id="homeChips"></div>
+    <div class="meta-line">热门底盘</div>
+    <div class="chips" id="homeChassis"></div>
+    <div class="meta-line">推荐方案（本地示例）</div>
+    <div id="homeList">${featured.map(cardHTML).join('')}</div>
+    <footer>搜索结果来自 <a href="https://serper.dev/" target="_blank" rel="noopener">Serper</a>（Google 结果 JSON）；收录范围取决于搜索引擎索引。收藏与历史仅保存在本机浏览器。</footer>
+  `;
+  // 改装方向
+  $('homeChips').innerHTML = MODS.filter(m=>m!=='全部').map(m=>`<button class="chip" data-q="${esc(m)}">${esc(m)}</button>`).join('');
+  // 底盘快捷入口
+  $('homeChassis').innerHTML = CHASSIS.filter(c=>c.code!=='OTHER').slice(0,10).map(c=>`<button class="chip" data-q="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+  $('homeQ').addEventListener('keydown',e=>{ if(e.key==='Enter') homeGo(); });
+  $('homeSearch').onclick=homeGo;
+  document.querySelectorAll('#homeChips .chip,#homeChassis .chip').forEach(b=>b.onclick=()=>{
+    state.query=b.dataset.q; $('homeQ').value=b.dataset.q; goSearch();
+  });
+}
+function homeGo(){ state.query=$('homeQ').value.trim(); goSearch(); }
+
+/* ================= 视图：搜索 ================= */
+function renderSearch(){
+  const f=state.filters;
+  document.getElementById('view').innerHTML = `
+    <div class="search-box">
+      <input type="text" id="searchQ" placeholder="如：MS 底盘 双轴承 830 轴承 低重心" autocomplete="off">
+      <button class="btn" id="searchBtn">搜索</button>
+    </div>
+    <div class="filters">
+      <select id="fChassis">${chassisOptions(f.chassis)}</select>
+      <select id="fMod">${MODS.map(m=>`<option ${m===f.mod?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="fLang">
+        <option value="all" ${f.lang==='all'?'selected':''}>全部语言</option>
+        <option value="zh" ${f.lang==='zh'?'selected':''}>中文</option>
+        <option value="en" ${f.lang==='en'?'selected':''}>English</option>
+        <option value="ja" ${f.lang==='ja'?'selected':''}>日本語</option>
+      </select>
+    </div>
+    <div class="meta-line" id="histLine">最近搜索</div>
+    <div class="chips hist-chip" id="histChips"></div>
+    <div class="meta-line" id="resultMeta"></div>
+    <div id="resultList"></div>
+  `;
+  $('searchQ').value=state.query;
+  $('searchQ').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(); });
+  $('searchBtn').onclick=doSearch;
+  $('fChassis').onchange=e=>{state.filters.chassis=e.target.value; applyAndRender();};
+  $('fMod').onchange=e=>{state.filters.mod=e.target.value; applyAndRender();};
+  $('fLang').onchange=e=>{state.filters.lang=e.target.value; if(state.query) doSearch();};
+  renderHistory();
+  applyAndRender();
+}
+function chassisOptions(sel){
+  return `<option>全部</option>`+CHASSIS.map(c=>`<option ${c.name===sel?'selected':''}>${c.name}</option>`).join('');
+}
+function renderHistory(){
+  const box=$('histChips'); if(!box) return;
+  if(!state.history.length){ box.innerHTML='<span class="na">暂无搜索记录</span>'; return; }
+  box.innerHTML=state.history.map(h=>`<button class="chip" data-q="${esc(h)}">${esc(h)}</button>`).join('');
+  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ state.query=b.dataset.q; $('searchQ').value=b.dataset.q; doSearch(); });
+}
+
+/* ================= 视图：底盘库 ================= */
+function renderChassis(){
+  document.getElementById('view').innerHTML = `
+    <div class="meta-line">田宫 Mini 4WD 底盘型号（点击直接检索）</div>
+    <div class="chassis-grid" id="chGrid"></div>
+  `;
+  $('chGrid').innerHTML=CHASSIS.map(c=>`
+    <div class="chassis-item" data-q="${esc(c.name)}">
+      <h4>${esc(c.name)}</h4><p>${esc(c.note)}</p>
+    </div>`).join('');
+  document.querySelectorAll('#chGrid .chassis-item').forEach(it=>it.onclick=()=>{
+    state.query=it.dataset.q; goSearch();
+  });
+}
+
+/* ================= 视图：收藏 ================= */
+function renderFav(){
+  const list=LOCAL_RECORDS.filter(r=>state.favs.has(r.url));
+  document.getElementById('view').innerHTML = `
+    <div class="meta-line">我的收藏（${list.length}）</div>
+    <div id="favList">${list.length?list.map(cardHTML).join(''):'<div class="empty">还没有收藏，在结果卡片点 ★ 即可收藏。</div>'}</div>
+  `;
+}
+
+/* ================= 视图：我的 ================= */
+function renderMe(){
+  document.getElementById('view').innerHTML = `
+    <div class="me-block">
+      <h4>关于本工具</h4>
+      <div class="me-row"><span>项目</span><span>MINI 4WD LAB</span></div>
+      <div class="me-row"><span>范围</span><span>田宫 Mini 4WD 模型四驱车</span></div>
+      <div class="me-row"><span>本地收藏</span><span>${state.favs.size} 条</span></div>
+      <div class="me-row"><span>搜索历史</span><span>${state.history.length} 条</span></div>
+    </div>
+    <div class="me-block">
+      <h4>搜索历史</h4>
+      <div class="hist-chip" id="meHist"></div>
+      <div class="me-row" style="border-top:1px solid var(--line);margin-top:10px">
+        <span>清空历史</span><button class="text-btn" id="clearHist">清空</button>
+      </div>
+    </div>
+    <div class="note">规则：摘要、链接必须来自真实搜索返回；未提供的字段标「资料未提供」；不编造零件型号、尺寸、步骤和链接。AI 推测内容仅供参考。</div>
+  `;
+  const box=$('meHist');
+  box.innerHTML=state.history.length?state.history.map(h=>`<span class="tag">${esc(h)}</span>`).join(''):'<span class="na">暂无记录</span>';
+  $('clearHist').onclick=()=>{ state.history=[]; saveHistory(); renderMe(); renderHistory(); };
+}
+
+/* ================= 搜索逻辑 ================= */
+function goSearch(){ location.hash='#/search'; }
+
+function doSearch(){
+  state.query=$('searchQ').value.trim();
+  if(!state.query){ applyAndRender(); return; }
+  pushHistory(state.query);
+  runGlobal();
+}
+
+function pushHistory(q){
+  state.history=[q,...state.history.filter(x=>x!==q)].slice(0,20);
+  saveHistory(); renderHistory();
+}
+
+function applyAndRender(){
+  const list=state.results.filter(matchFilters);
+  const meta=$('resultMeta'); if(!meta) return;
+  meta.textContent=`${state.globalActive?'全球搜索':'本地示例'} · 共 ${list.length} 条`;
+  $('resultList').innerHTML=list.length?list.map(cardHTML).join(''):'<div class="empty">没有匹配的资料，换个关键词或筛选条件试试。</div>';
+}
+
+async function runGlobal(){
+  state.searching=true; state.globalActive=true;
+  const meta=$('resultMeta'), list=$('resultList');
+  if(meta) meta.textContent='正在检索全球网页…';
+  if(list) list.innerHTML='<div class="loading">搜索中，请稍候…</div>';
+
+  try{
+    const resp=await fetch(`/api/search?q=${encodeURIComponent(state.query)}&lang=${state.filters.lang}`,{headers:{'Accept':'application/json'}});
+    const data=await resp.json().catch(()=>({error:'bad_json'}));
+    if(!resp.ok){
+      state.globalActive=false; state.results=LOCAL_RECORDS.filter(r=>r.title.includes(state.query)||r.summary.includes(state.query));
+      if(meta) meta.textContent='全球搜索暂不可用，已展示本地示例';
+      if(list) list.innerHTML=`<div class="note err">${esc(data.message||'全球搜索请求失败')}。下方为本地示例资料。</div>`+state.results.map(cardHTML).join('');
+      return;
+    }
+    state.results=(data.results||[]).map(r=>({
+      title:r.title, url:r.url, description:r.description,
+      source:r.source, age:r.age, region:langLabel(state.filters.lang),
+      chassis:guessChassis(r.title+' '+(r.description||'')), mod:'', tags:[],
+      purpose:null, parts:null, location:null,
+    }));
+    applyAndRender();
+  }catch(err){
+    state.globalActive=false; state.results=LOCAL_RECORDS.filter(r=>r.title.includes(state.query)||r.summary.includes(state.query));
+    if(meta) meta.textContent='全球搜索连接失败，已展示本地示例';
+    if(list) list.innerHTML='<div class="note err">无法连接搜索后端（需部署已配置 Functions 的站点）。下方为本地示例。</div>'+state.results.map(cardHTML).join('');
+  }finally{ state.searching=false; }
+}
+
+function langLabel(l){ return {zh:'中文',en:'English',ja:'日本語',all:'全部语言'}[l]||'全部语言'; }
+function guessChassis(text){
+  const hit=CHASSIS.find(c=>c.code!=='OTHER' && text.includes(c.name));
+  return hit?hit.name:'';
+}
+
+/* ================= 收藏事件委托 ================= */
+document.getElementById('view').addEventListener('click',e=>{
+  const btn=e.target.closest('.star'); if(!btn||!btn.dataset.url) return;
+  const u=btn.dataset.url;
+  if(state.favs.has(u)) state.favs.delete(u); else state.favs.add(u);
+  saveFavs();
+  if(state.view==='fav') renderFav(); else applyAndRender();
+});
+
+/* ================= 路由 ================= */
+const views={home:renderHome, search:renderSearch, chassis:renderChassis, fav:renderFav, me:renderMe};
+function route(){
+  const h=(location.hash||'#/home').slice(1);
+  state.view=views[h]?h:'home';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===state.view));
+  views[state.view]();
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('load',route);
 </script>
-</body></html>
+</body>
+</html>

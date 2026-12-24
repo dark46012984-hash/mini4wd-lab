@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="32" fill="#0f1115"/>
+  <rect x="14" y="14" width="152" height="152" rx="24" fill="#1a1d24" stroke="#f5a623" stroke-width="4"/>
+  <text x="90" y="82" font-family="-apple-system, sans-serif" font-size="34" font-weight="800" fill="#f5a623" text-anchor="middle">4WD</text>
+  <text x="90" y="118" font-family="-apple-system, sans-serif" font-size="18" fill="#9aa0ab" text-anchor="middle">MINI 4WD LAB</text>
+  <circle cx="46" cy="138" r="10" fill="#22262f" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="134" cy="138" r="10" fill="#22262f" stroke="#38bdf8" stroke-width="3"/>
+</svg>
