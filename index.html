@@ -432,7 +432,7 @@ document.getElementById('view').addEventListener('click',e=>{
 /* ================= 路由 ================= */
 const views={home:renderHome, search:renderSearch, chassis:renderChassis, fav:renderFav, me:renderMe};
 function route(){
-  const h=(location.hash||'#/home').slice(1);
+  const h=(location.hash||'#/home').replace(/^#\/?/,'');
   state.view=views[h]?h:'home';
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===state.view));
   views[state.view]();
