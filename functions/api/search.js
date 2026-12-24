@@ -1,13 +1,16 @@
 /**
- * MINI 4WD LAB —— 全球搜索后端代理（EdgeOne Pages Functions）
+ * MINI 4WD LAB —— 全球搜索后端代理（兼容 EdgeOne Pages / Cloudflare Pages Functions）
  *
  * 作用：浏览器只请求本站 /api/search，由本函数向 Serper（Google 结果 JSON）发起请求，
- * API Key 只存在 EdgeOne Pages 环境变量里，不会出现在公开网页代码中。
+ * API Key 只存在托管平台的环境变量里，不会出现在公开网页代码中。
  *
  * 路由：functions/api/search.js  ->  https://你的站点/api/search?q=关键词&lang=zh|en|ja|all
  *
- * 环境变量（在 EdgeOne Pages 控制台配置，类型选 Secret）：
+ * 环境变量（在托管平台控制台配置，类型选 Secret / 变量）：
  *   SERPER_API_KEY   Serper 订阅令牌（注册即赠 2500 次，无需绑卡）
+ *
+ * 平台兼容：EdgeOne 与 Cloudflare Pages 的 onRequest 均收到 { request, env } 对象，
+ * 这里统一通过 ctx.request / ctx.env 读取，两边均可运行。
  */
 
 // ---------- 基础配置 ----------
@@ -115,7 +118,10 @@ async function callSerper(key, query, lang) {
   }
 }
 
-export async function onRequest({ request, env }) {
+export async function onRequest(ctx) {
+  const request = ctx.request;
+  const env = ctx.env;
+
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
   if (request.method !== 'GET') return jsonResponse({ error: 'method_not_allowed', message: '仅支持 GET 请求' }, 405);
 
@@ -130,7 +136,7 @@ export async function onRequest({ request, env }) {
   const key = env && env.SERPER_API_KEY;
   if (!key) {
     return jsonResponse(
-      { error: 'no_key', message: '联网搜索未启用：请在 EdgeOne Pages 环境变量中配置 SERPER_API_KEY' },
+      { error: 'no_key', message: '联网搜索未启用：请在托管平台环境变量中配置 SERPER_API_KEY' },
       503
     );
   }
