@@ -2,6 +2,9 @@
 
 面向田宫 TAMIYA Mini 4WD 模型四驱车玩家的 iPhone 网页工具：输入底盘型号、配件或改装需求，检索公开互联网上的安装/改装方案，保留原始来源链接；支持分类筛选、收藏和搜索历史。本版按「个人使用、不花钱」设计，搜索源选免绑卡的免费额度接口。
 
+**线上地址（Cloudflare Pages，长期免费子域）：** https://mini4wd-lab.pages.dev
+备用：EdgeOne Pages 默认域名为 3 小时签名预览制，仅作临时入口。
+
 ## 一、文件清单
 
 ```
@@ -16,7 +19,7 @@
 ```
 
 - 路由：`functions/api/search.js` → `https://站点域名/api/search?q=关键词&lang=zh|en|ja|all`
-- 前端代码中不出现任何 API Key；密钥只保存在 EdgeOne Pages 环境变量（Secret）。
+- 前端代码中不出现任何 API Key；密钥只保存在托管平台环境变量（Secret），EdgeOne 与 Cloudflare Pages 均兼容。
 
 ## 二、费用与免费额度（2026-12 核实，政策可能调整）
 
@@ -34,24 +37,30 @@
 5. 兜底：后端未配置、额度耗尽或网络失败时，提示原因并展示内置示例资料，不白屏、不造假结果。
 6. 内容红线：摘要与链接必须来自真实搜索返回；未提供的字段标「资料未提供」；不编造零件型号、尺寸、步骤和链接；AI 推测内容标为参考方案。
 
-## 四、部署三步（iPhone Safari 可操作）
+## 四、部署
 
-### 1. 更新 GitHub 仓库
-- 打开 `github.com`，登录后进入仓库。
-- 替换根目录 `index.html`；新增 `manifest.webmanifest`、`assets/icon.svg`；新增 `functions/api/search.js`。
-- 提交到 main 分支；仓库已关联 EdgeOne Pages 时会自动触发部署。
+### A. Cloudflare Pages（当前主用，长期子域）
 
-### 2. 配置搜索密钥（Secret）
-- EdgeOne Pages 控制台 → 项目 → 设置 → 环境变量 / Secrets。
-- 新增一条：
-  - 名称：`SERPER_API_KEY`
-  - 值：Serper 后台创建的令牌
-  - 类型：Secret（加密保存）
-- 保存后到「部署 / Deployments」重新部署一次，让新变量生效。
+用 Wrangler CLI 直连部署（控制台人机验证在自动化浏览器不可用时，走 API 令牌）：
 
-### 3. 验证
-- 打开站点，切到「搜索」，输入 `MS 底盘 双轴承`、`mini 4wd tire`、`ミニ四駆 セッティング` 测试。
-- 收藏、历史刷新后仍保留；外链可正常跳转。
+1. 在真机 Cloudflare 控制台创建自定义 API 令牌，权限 **Account · Cloudflare Pages · Edit**，账户资源选自己的账户。
+2. 本机/云端配置环境变量后部署：
+   ```bash
+   export CLOUDFLARE_API_TOKEN="<令牌>"
+   export CLOUDFLARE_ACCOUNT_ID="<账户 ID>"
+   npx wrangler pages deploy <静态资源目录> --project-name mini4wd-lab --branch main
+   ```
+3. 配置密钥（Secret，仅一次）：
+   ```bash
+   echo "<SERPER_API_KEY>" | npx wrangler pages secret put SERPER_API_KEY --project-name mini4wd-lab
+   ```
+   密钥配好后需**重新部署一次**，函数运行时才能读到。
+4. 验证：打开站点切到「搜索」，输入 `MS 底盘 双轴承`、`mini 4wd tire`、`ミニ四駆 セッティング` 测试；收藏、历史刷新后保留，外链可跳转。
+
+### B. EdgeOne Pages（备用，3 小时预览）
+
+- 提交到 main 分支；仓库关联 EdgeOne Pages 后自动触发部署。
+- 控制台 → 项目 → 设置 → 环境变量，新增 `SERPER_API_KEY`（Secret），保存后重新部署生效。
 
 ## 五、Serper 免费 Key 获取
 
@@ -89,6 +98,6 @@
 
 ## 九、安全与隐私
 
-- 令牌只写进 EdgeOne 环境变量，不要贴进 HTML、聊天记录或公开仓库。
+- 令牌（Serper Key、Cloudflare API Token）只写进平台环境变量，不要贴进 HTML、聊天记录或公开仓库；部署完成后可在 Cloudflare 令牌页删除临时 API Token。
 - 收藏与历史仅存本机浏览器，不上传服务器。
 - 后端缓存与限流只保存在边缘实例内存中，实例重启即清空。
