@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="MINI 4WD LAB：四驱车底盘、改装知识与资料收藏实验室">
+<title>MINI 4WD LAB｜四驱车改装资料库</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--blue:#68a7ff;--cyan:#63e0d0;--gold:#ffc96b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 55%,#0b1220);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;max-width:900px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#68a7ff,#63e0d0);display:grid;place-items:center;color:#071322;font-size:22px;font-weight:900}
+h1{font-size:21px;margin:0;letter-spacing:.4px} .sub{color:var(--muted);font-size:12px;margin-top:4px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+main{max-width:900px;margin:auto;padding:0 16px 40px}
+.hero{margin:8px 0 16px;padding:20px;border:1px solid #2b4566;border-radius:20px;background:radial-gradient(circle at 90% 10%,#23456b 0,transparent 38%),linear-gradient(135deg,#172c49,#121d30)}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1.5px;font-weight:700}.hero h2{font-size:24px;line-height:1.25;margin:10px 0}.hero p{color:#b7c7dd;line-height:1.6;font-size:13px;margin:0}
+.searchrow{display:flex;gap:8px;margin:16px 0}.searchrow input{min-width:0;flex:1;background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);font-size:15px;outline:none}.searchrow button,.primary{border:0;border-radius:13px;background:var(--blue);color:#071322;font-weight:800;padding:0 17px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}.quick button{background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 6px;font-size:12px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h3{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:7px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:8px 13px;font-size:12px}.chip.active{background:#1d3c60;border-color:#4e91dd;color:#d9ecff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:130px}.tag{font-size:10px;color:var(--cyan);background:#173a42;padding:5px 8px;border-radius:20px;display:inline-block}.card h4{margin:10px 0 6px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.smallbtn{border:1px solid var(--line);background:#0d1828;color:#dbe8fa;border-radius:9px;padding:7px 10px;font-size:11px}.fav{font-size:18px;color:var(--gold);background:none;border:0;padding:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}.panel p{color:var(--muted);font-size:12px;line-height:1.6}.empty{color:var(--muted);text-align:center;padding:26px 8px;font-size:13px}
+footer{max-width:900px;margin:auto;padding:0 18px 30px;color:#71839e;font-size:11px;line-height:1.6}
+dialog{max-width:520px;width:calc(100% - 28px);background:#142137;color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#020611bb}dialog h3{margin-top:0}dialog p{color:#bdcbe0;line-height:1.7;font-size:13px}dialog button{padding:10px 16px;border-radius:10px;border:0;background:var(--blue);font-weight:700}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="topline"><div class="brand"><div class="logo">4W</div><div><h1>MINI 4WD LAB</h1><div class="sub">GLOBAL MINI 4WD RESEARCH · 改装资料实验室</div></div></div><select class="lang" id="lang" aria-label="语言"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></div></header>
+<main>
+<section class="hero"><div class="eyebrow">BUILD · TUNE · DISCOVER</div><h2 id="heroTitle">把全球改装知识，装进你的口袋。</h2><p id="heroDesc">从底盘结构到改装方案，快速查找、整理并收藏你的四驱车研究资料。</p></section>
+<div class="searchrow"><input id="q" placeholder="搜索底盘型号、改装结构或配件名称…" autocomplete="off"><button id="search">搜索</button></div>
+<div class="quick"><button data-q="MS 底盘">MS 底盘快速入口</button><button data-q="VZ 底盘">VZ 底盘快速入口</button><button data-q="19mm 导轮">19mm 导轮</button></div>
+<div class="sectionhead"><h3 id="catTitle">改装方向</h3><span class="hint" id="count">资料示例 · 可继续扩充</span></div>
+<div class="filters" id="filters">
+<button class="chip active" data-cat="全部">全部</button><button class="chip" data-cat="底盘">底盘</button><button class="chip" data-cat="导轮与滚轮">导轮与滚轮</button><button class="chip" data-cat="马达与传动">马达与传动</button><button class="chip" data-cat="车壳与配重">车壳与配重</button><button class="chip" data-cat="赛道调校">赛道调校</button>
+</div>
+<div class="sectionhead"><h3 id="resultsTitle">资料库</h3><span class="hint">点击卡片查看摘要</span></div>
+<div class="grid" id="results"></div>
+<div class="sectionhead"><h3 id="favTitle">我的收藏</h3><span class="hint">保存在当前手机浏览器</span></div>
+<div class="panel"><div id="favorites" class="empty">还没有收藏内容。点击资料卡片上的 ☆ 即可收藏。</div></div>
+<div class="panel"><b>关于资料来源</b><p>当前版本是可直接运行的基础版，内置演示资料与本地收藏功能。在线检索全球网页、自动翻译和图片识别需要后续接入搜索服务/API；本页面不会伪装成已经完成联网搜索。</p></div>
+</main>
+<footer>MINI 4WD LAB · 手机优先基础版<br>建议将本页面添加到手机主屏幕，方便随时查阅。资料条目为入门示例，实际改装请以零件规格、规则及实车测试为准。</footer>
+<dialog id="detail"><h3 id="dtitle"></h3><div class="tag" id="dtag"></div><p id="dbody"></p><button onclick="document.getElementById('detail').close()">关闭</button></dialog>
+<script>
+const data=[
+{id:1,cat:"底盘",name:"MS 底盘",desc:"双轴电机布局，结构模块化，适合研究中置马达与底盘刚性。",body:"MS 底盘采用中置马达与前后模块化结构。研究方向可包括底盘刚性、前后模块连接、滚轮安装位置与车身重心。不同版本零件兼容性请逐项核对。"},
+{id:2,cat:"底盘",name:"VZ 底盘",desc:"轻量化前后布局，适合研究弯道响应与前端设置。",body:"VZ 属于前置马达布局底盘。可从前端刚性、后部制动器空间、车身高度与滚轮位置入手，逐步记录每次调整后的赛道表现。"},
+{id:3,cat:"底盘",name:"MA 底盘",desc:"一体式底盘结构，适合入门装配与基础调校。",body:"MA 底盘为中置马达的一体式结构。建议先确认齿轮啮合、轮距、轴距和轮胎直径，再进行滚轮与制动系统调校。"},
+{id:4,cat:"导轮与滚轮",name:"19mm 导轮",desc:"常见滚轮规格之一，需结合赛道与安装位置选择。",body:"19mm 滚轮常用于多种竞速设置。选择时应关注材质、轴承结构、安装高度、垫片与螺丝长度，并检查左右对称和转动顺畅度。"},
+{id:5,cat:"导轮与滚轮",name:"前后滚轮布局",desc:"通过滚轮高度、宽度和角度影响过弯姿态。",body:"滚轮布局需要结合赛道护墙、车辆宽度与重心测试。一次只改变一个变量，并记录跳跃、入弯和出弯表现，避免凭感觉同时调整多处。"},
+{id:6,cat:"马达与传动",name:"齿轮比与传动",desc:"齿轮比影响加速、速度与负载，需要匹配赛道。",body:"齿轮比选择应结合马达特性、轮胎直径、车辆重量和赛道长度。装配后检查齿轮啮合、润滑、空转阻力与温升。"},
+{id:7,cat:"马达与传动",name:"马达基础检查",desc:"检查电刷、转动顺畅度、温升与电池状态。",body:"每次测试前检查马达固定、端子接触、电池状态和传动阻力。遵守赛事规则及电池安全要求，避免超出零件额定使用范围。"},
+{id:8,cat:"车壳与配重",name:"重心与配重",desc:"记录配重位置与车辆稳定性，避免盲目增加重量。",body:"配重调整应以实测为依据。记录总重、前后重量分布、左右平衡和跳跃姿态，每次少量调整并进行重复测试。"},
+{id:9,cat:"赛道调校",name:"制动器基础",desc:"制动高度、材料与接触时机需要结合赛道测试。",body:"制动器的效果受高度、材料、接触角度和赛道表面影响。先从规则允许的基础设置开始，逐项测试并记录结果。"}
+];
+let category="全部";let favorites=JSON.parse(localStorage.getItem("m4wd_favs")||"[]");
+const $=s=>document.querySelector(s);
+function render(){let q=$("#q").value.trim().toLowerCase();let list=data.filter(x=>(category==="全部"||x.cat===category)&&(!q||(x.name+x.cat+x.desc+x.body).toLowerCase().includes(q)));$("#count").textContent=`${list.length} 条资料`;$("#results").innerHTML=list.length?list.map(x=>`<article class="card"><span class="tag">${x.cat}</span><h4>${x.name}</h4><p>${x.desc}</p><div class="cardfoot"><button class="smallbtn" onclick="openDetail(${x.id})">查看摘要</button><button class="fav" aria-label="收藏" onclick="toggleFav(${x.id})">${favorites.includes(x.id)?"★":"☆"}</button></div></article>`).join(""):`<div class="empty">没有找到匹配资料，试试其他关键词。</div>`;let fs=data.filter(x=>favorites.includes(x.id));$("#favorites").className=fs.length?"grid": "empty";$("#favorites").innerHTML=fs.length?fs.map(x=>`<article class="card"><span class="tag">${x.cat}</span><h4>${x.name}</h4><p>${x.desc}</p><div class="cardfoot"><button class="smallbtn" onclick="openDetail(${x.id})">查看摘要</button><button class="fav" onclick="toggleFav(${x.id})">★</button></div></article>`).join(""):"还没有收藏内容。点击资料卡片上的 ☆ 即可收藏。"}
+function openDetail(id){let x=data.find(a=>a.id===id);$("#dtitle").textContent=x.name;$("#dtag").textContent=x.cat;$("#dbody").textContent=x.body;$("#detail").showModal()}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("m4wd_favs",JSON.stringify(favorites));render()}
+$("#search").onclick=render;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")render()});document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));render()});document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.q;render()});
+const translations={zh:["把全球改装知识，装进你的口袋。","从底盘结构到改装方案，快速查找、整理并收藏你的四驱车研究资料。","改装方向","资料库","我的收藏"],en:["Global tuning knowledge in your pocket.","Find, organize and save Mini 4WD chassis and tuning research.","Tuning categories","Knowledge base","My collection"],ja:["世界の改造知識をポケットに。","シャーシ構造から改造プランまで、資料を検索・整理・保存できます。","チューニング分類","資料ライブラリ","お気に入り"]};$("#lang").onchange=()=>{let t=translations[$("#lang").value];$("#heroTitle").textContent=t[0];$("#heroDesc").textContent=t[1];$("#catTitle").textContent=t[2];$("#resultsTitle").textContent=t[3];$("#favTitle").textContent=t[4]};
+render();
+</script>
+</body></html>
