@@ -392,8 +392,10 @@ async function runGlobal(){
   if(meta) meta.textContent='正在检索全球网页…';
   if(list) list.innerHTML='<div class="loading">搜索中，请稍候…</div>';
 
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),10000);
   try{
-    const resp=await fetch(`/api/search?q=${encodeURIComponent(state.query)}&lang=${state.filters.lang}`,{headers:{'Accept':'application/json'}});
+    const resp=await fetch(`/api/search?q=${encodeURIComponent(state.query)}&lang=${state.filters.lang}`,{headers:{'Accept':'application/json'},signal:controller.signal});
     const data=await resp.json().catch(()=>({error:'bad_json'}));
     if(!resp.ok){
       state.globalActive=false; state.results=LOCAL_RECORDS.filter(r=>r.title.includes(state.query)||r.summary.includes(state.query));
@@ -409,10 +411,11 @@ async function runGlobal(){
     }));
     applyAndRender();
   }catch(err){
+    const timed=err&&err.name==='AbortError';
     state.globalActive=false; state.results=LOCAL_RECORDS.filter(r=>r.title.includes(state.query)||r.summary.includes(state.query));
-    if(meta) meta.textContent='全球搜索连接失败，已展示本地示例';
-    if(list) list.innerHTML='<div class="note err">无法连接搜索后端（需部署已配置 Functions 的站点）。下方为本地示例。</div>'+state.results.map(cardHTML).join('');
-  }finally{ state.searching=false; }
+    if(meta) meta.textContent=timed?'全球搜索超时，已展示本地示例':'全球搜索连接失败，已展示本地示例';
+    if(list) list.innerHTML=`<div class="note err">${timed?'请求超时（10 秒未响应），多为当前网络到服务器不通。':'无法连接搜索后端。'}下方为本地示例资料。</div>`+state.results.map(cardHTML).join('');
+  }finally{ clearTimeout(timer); state.searching=false; }
 }
 
 function langLabel(l){ return {zh:'中文',en:'English',ja:'日本語',all:'全部语言'}[l]||'全部语言'; }
