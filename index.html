@@ -304,6 +304,7 @@ function renderSearch(){
   $('fLang').onchange=e=>{state.filters.lang=e.target.value; if(state.query) doSearch();};
   renderHistory();
   applyAndRender();
+  if(state.query) runGlobal();
 }
 function chassisOptions(sel){
   return `<option>全部</option>`+CHASSIS.map(c=>`<option ${c.name===sel?'selected':''}>${c.name}</option>`).join('');
