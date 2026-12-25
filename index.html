@@ -60,6 +60,7 @@
   .star{background:none;border:none;cursor:pointer;font-size:19px;color:#555c68}
   .star.on{color:var(--star)}
   .link{font-size:12px;color:var(--accent2);text-decoration:none}
+  .link.disabled{color:#555c68;cursor:default}
 
   .note{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:13px;margin:16px 0}
   .note.err{border-color:var(--danger);color:#eaa79c}
@@ -215,8 +216,15 @@ function esc(s){
 /* ================= 通用渲染 ================= */
 function cardHTML(r){
   const fav = state.favs.has(r.url);
+  const realUrl = !!(r.url && /^https?:\/\//.test(r.url));
+  const titleEl = realUrl
+    ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`
+    : esc(r.title);
+  const linkEl = realUrl
+    ? `<a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">打开原文 ↗</a>`
+    : `<span class="link disabled">示例条目 · 暂无原文</span>`;
   return `<div class="card">
-    <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
+    <h3>${titleEl}</h3>
     <div class="src">
       ${r.chassis?`<span class="tag chassis">${esc(r.chassis)}</span>`:''}
       ${r.mod?`<span class="tag">${esc(r.mod)}</span>`:''}
@@ -233,7 +241,7 @@ function cardHTML(r){
     </div>
     <div class="actions">
       <button class="star ${fav?'on':''}" data-url="${esc(r.url)}" title="收藏">${fav?'★':'☆'}</button>
-      <a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">打开原文 ↗</a>
+      ${linkEl}
     </div>
   </div>`;
 }
